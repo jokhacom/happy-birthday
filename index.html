@@ -56,7 +56,7 @@ button{font:inherit;cursor:pointer;border:0}
 .pill{background:rgba(18,19,48,.85);color:var(--cream);border:1px solid rgba(242,193,78,.4);border-radius:999px;padding:8px 14px;font-weight:800;font-size:14px;backdrop-filter:blur(6px)}
 main{padding:56px 0 40px;display:flex;flex-direction:column;align-items:center}
 .persp{perspective:1400px;width:min(940px,100vw);overflow-x:clip}
-.tilt{transition:transform .4s ease-out;transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transform-style:preserve-3d}
+.tilt{transition:transform .4s ease-out;transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg))}
 .stage-wrap{position:relative;width:100%;height:640px}
 #stage{position:absolute;left:0;top:0;width:900px;height:640px;transform-origin:0 0}
 #stage>*,#open>*{position:absolute}
@@ -177,7 +177,9 @@ main{padding:56px 0 40px;display:flex;flex-direction:column;align-items:center}
 #sub.on{opacity:1}
 
 .hint{margin-top:10px;font-weight:800;font-size:15px;text-align:center;color:#ffe3a8;padding:0 14px;min-height:24px}
-.hint button{background:none;color:#ffd877;text-decoration:underline;font-weight:900}
+.hint{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;align-items:center}
+.hint .btn{font-size:15px;padding:10px 16px}
+.cake{cursor:pointer}
 
 /* ================= ПИСЬМО ================= */
 .letter{width:min(720px,94vw);margin-top:26px;background:#f6ead1;color:var(--ink);border-radius:6px;padding:10px;box-shadow:0 30px 60px rgba(0,0,0,.55);
@@ -279,7 +281,7 @@ main{padding:56px 0 40px;display:flex;flex-direction:column;align-items:center}
     </div>
   </div></div>
 
-  <div class="hint" id="hint">👆 Тапни по огонькам, чтобы задуть свечи. Или <button id="micBtn">🎤 подуй в микрофон</button></div>
+  <div class="hint" id="hint"><button class="btn gold" id="blowBtn">🌬️ Задуть свечи</button><button class="btn" id="micBtn">🎤 Подуть в микрофон</button><span style="width:100%">или тапни прямо по торту 🎂</span></div>
 
   <section class="letter" id="letter">
     <div class="in">
@@ -311,7 +313,7 @@ main{padding:56px 0 40px;display:flex;flex-direction:column;align-items:center}
 const CONFIG = {
   name: "[ИМЯ]",        // ← ВПИШИ ИМЯ ИМЕНИННИЦЫ
   age: 21,              // ← сколько исполняется (число пишется на торте, свечей максимум 10)
-  from: "Твой друг",    // ← подпись внизу письма (можно своё имя)
+  from: "Твой друг Жавохирмирзо", // ← подпись внизу письма
   message:
 `Дорогая [ИМЯ]! 🎉
 
@@ -371,7 +373,6 @@ function buildCandles(){
     c.className = 'candle';
     c.style.cssText = `position:absolute;left:${7+step*(i+.5)-4}px;`;
     c.innerHTML = '<div class="flame"></div>';
-    c.addEventListener('click', () => blow(c));
     box.appendChild(c);
   }
 }
@@ -519,13 +520,29 @@ async function celebrate(){
   S.fanfare(); cannons();
   $('#stage').classList.add('cheer'); setTimeout(()=>$('#stage').classList.remove('cheer'),2200);
   toast('✨ Желание принято в обработку. Срок исполнения — в течение года!', 4500);
-  $('#hint').innerHTML = '🎉 Все свечи задуты! Возраст официально засчитан.';
+  $('#hint').innerHTML = '<span>🎉 Все свечи задуты! Возраст официально засчитан.</span>';
   for(let i=0;i<7;i++){ setTimeout(()=>rocket(), 300+i*420); }
   setTimeout(()=>S.applause(3), 900);
 }
+const HINT = $('#hint').innerHTML;
+// тап/клик по торту: гасим ближайшую горящую свечу (надёжно и на телефоне)
+$('#stage').addEventListener('pointerdown', e => {
+  const cake = document.querySelector('.cake').getBoundingClientRect();
+  const pad = 30;
+  if (e.clientX < cake.left-pad || e.clientX > cake.right+pad || e.clientY < cake.top-pad*2 || e.clientY > cake.bottom) return;
+  let best=null, bd=1e9;
+  lit().forEach(c => { const r=c.getBoundingClientRect(); const d=Math.hypot(r.left+r.width/2-e.clientX, r.top-e.clientY); if(d<bd){bd=d;best=c;} });
+  if (best){ ac(); blow(best); }
+});
+document.addEventListener('click', e => {
+  if (e.target.closest('#blowBtn')) blowAll();
+  if (e.target.closest('#micBtn')) startMic();
+});
+async function blowAll(){ ac(); for (const c of [...lit()]){ blow(c); await sleep(140); } }
 let micOn=false;
-$('#micBtn').addEventListener('click', async () => {
+async function startMic(){
   if (micOn) return;
+  if (!window.isSecureContext || !navigator.mediaDevices?.getUserMedia){ toast('🎤 Микрофон работает только на сайте (https), не из файла. Пока жми «Задуть свечи» 🌬️', 4500); return; }
   try{
     const st = await navigator.mediaDevices.getUserMedia({audio:true});
     micOn = true; const a = ac(); const an = a.createAnalyser(); an.fftSize = 512;
@@ -534,11 +551,11 @@ $('#micBtn').addEventListener('click', async () => {
     toast('🌬️ Дуй изо всех сил! (соседи поймут)');
     (function tick(){
       an.getByteTimeDomainData(buf); let s=0; for(const v of buf){const d=(v-128)/128; s+=d*d;}
-      if (Math.sqrt(s/buf.length) > .16 && performance.now()-last > 110){ last=performance.now(); const l=lit(); if(l.length) blow(pick([...l])); }
+      if (Math.sqrt(s/buf.length) > .09 && performance.now()-last > 110){ last=performance.now(); const l=lit(); if(l.length) blow(pick([...l])); }
       if (lit().length) requestAnimationFrame(tick); else { st.getTracks().forEach(t=>t.stop()); micOn=false; }
     })();
-  }catch(e){ toast('Микрофон не дали 🙈 Тапай по огонькам!'); }
-});
+  }catch(e){ toast('🙈 Микрофон не разрешён. Разреши доступ в браузере или жми «Задуть свечи»', 4500); }
+}
 
 /* =====================================================================
    ПИСЬМО (печатная машинка)
@@ -586,8 +603,7 @@ $('#clapBtn').addEventListener('click', () => { S.applause(); burst(W/2,H*.5,140
 $('#songBtn').addEventListener('click', () => { window.scrollTo({top:0,behavior:'smooth'}); song(); });
 $('#encoreBtn').addEventListener('click', async () => {
   window.scrollTo({top:0,behavior:'smooth'}); S.drumroll(1.2); toast('🔁 На бис! Свечи зажжены заново — возраст не меняется, не переживай');
-  buildCandles(); $('#hint').innerHTML='👆 Тапни по огонькам, чтобы задуть свечи. Или <button id="micBtn2">🎤 подуй в микрофон</button>';
-  $('#micBtn2').onclick = () => $('#micBtn').click();
+  buildCandles(); $('#hint').innerHTML = HINT;
   $('#letter').classList.remove('on'); await sleep(900); startShow();
 });
 
