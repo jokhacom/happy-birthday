@@ -54,14 +54,15 @@ button{font:inherit;cursor:pointer;border:0}
 /* ================= СЦЕНА ================= */
 .top-ui{position:fixed;top:12px;right:12px;z-index:40;display:flex;gap:8px}
 .pill{background:rgba(18,19,48,.85);color:var(--cream);border:1px solid rgba(242,193,78,.4);border-radius:999px;padding:8px 14px;font-weight:800;font-size:14px;backdrop-filter:blur(6px)}
-main{padding:56px 0 40px;display:flex;flex-direction:column;align-items:center;opacity:0;transform:scale(.94);transition:opacity 1.6s ease,transform 2.2s cubic-bezier(.22,1,.36,1)}
-body.started main{opacity:1;transform:none}
+main{padding:56px 0 40px;display:flex;flex-direction:column;align-items:center}
 .persp{perspective:1400px;width:min(940px,100vw);overflow-x:clip}
 .tilt{transition:transform .4s ease-out;transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg))}
 .stage-wrap{position:relative;width:100%;height:640px}
 #stage{position:absolute;left:0;top:0;width:900px;height:640px;transform-origin:0 0}
 #stage>*,#open>*{position:absolute}
 .pop{transform-origin:50% 100%;transform:perspective(900px) rotateX(-96deg);opacity:0}
+.static .pop{opacity:1;transform:none}
+.static .sc{transition:none}
 .live .pop{animation:popup 1.2s cubic-bezier(.22,1.25,.36,1) forwards;animation-delay:var(--d,0s)}
 @keyframes popup{0%{transform:perspective(900px) rotateX(-96deg);opacity:0}25%{opacity:1}100%{transform:perspective(900px) rotateX(0);opacity:1}}
 
@@ -383,7 +384,8 @@ buildCandles();
 function fit(){
   const wrap=$('#wrap'), w=wrap.clientWidth;
   // на узких экранах чуть приближаем сцену (башни слегка обрезаются)
-  const s = w < 700 ? w/770 : w/900;
+  let s = w < 700 ? w/770 : w/900;
+  s = Math.min(s, Math.max(.3, (innerHeight-150)/630)); // сцена целиком помещается в экран
   wrap.style.height = (630*s)+'px';
   $('#stage').style.transform = `translateX(${(w-900*s)/2}px) scale(${s})`;
 }
@@ -581,7 +583,20 @@ async function typeMsg(){
 /* =====================================================================
    ШОУ
 ===================================================================== */
+// сцена уже собрана за занавесом: после его открытия сразу видна целиком
+history.scrollRestoration = 'manual'; scrollTo(0,0);
+$('#stage').classList.add('static','opened');
+
+async function revealShow(){
+  await sleep(1200);
+  if (AC && AC.state==='running') S.fanfare();
+  burst(W/2, H*.35, 180, 15);
+  await sleep(1200);
+  $('#letter').classList.add('on'); typeMsg();
+}
+
 async function startShow(){
+  $('#stage').classList.remove('static');
   const st=$('#stage');
   st.classList.remove('live','opened'); void st.offsetWidth;
   st.classList.add('live');
@@ -594,9 +609,10 @@ async function startShow(){
 
 $('#goBtn').addEventListener('click', async () => {
   ac(); S.drumroll(1.1);
-  $('#intro').classList.add('open'); document.body.classList.add('started');
+  scrollTo(0,0);
+  $('#intro').classList.add('open');
   setTimeout(cannons, 1100);
-  startShow();
+  revealShow();
   setTimeout(()=>$('#intro').classList.add('gone'), 2800);
 });
 
