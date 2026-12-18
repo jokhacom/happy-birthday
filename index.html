@@ -26,20 +26,20 @@ button{font:inherit;cursor:pointer;border:0}
 #intro{position:fixed;inset:0;z-index:60;display:grid;place-items:center;overflow:hidden}
 #intro .cur{position:absolute;top:0;bottom:0;width:51%;
   background:repeating-linear-gradient(90deg,#7a0f1b 0 14px,#c8202f 14px 38px,#a5172a 38px 54px,#7a0f1b 54px 62px);
-  box-shadow:inset 0 -60px 120px rgba(0,0,0,.55);transition:transform 1.9s cubic-bezier(.75,0,.25,1)}
+  box-shadow:inset 0 -60px 120px rgba(0,0,0,.55);transition:transform 2.2s cubic-bezier(.65,0,.35,1);will-change:transform}
 #intro .cur.l{left:0}#intro .cur.r{right:0}
 #intro .cur::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.35),transparent 20%,transparent 80%,rgba(0,0,0,.4))}
 #intro .val{position:absolute;top:0;left:0;right:0;height:90px;z-index:2;
   background:radial-gradient(circle at 50% 0,#c8202f 60%,transparent 61%) 0 30px/90px 90px repeat-x,linear-gradient(#a5172a,#c8202f);
-  height:110px;border-bottom:0;transition:transform 1.6s .3s ease-in}
+  height:110px;border-bottom:0;transition:transform 1.8s .4s cubic-bezier(.65,0,.35,1)}
 #intro .val::after{content:"";position:absolute;left:0;right:0;top:0;height:8px;background:var(--gold)}
 #intro.open .cur.l{transform:translateX(-102%)}
 #intro.open .cur.r{transform:translateX(102%)}
 #intro.open .val{transform:translateY(-120%)}
-#intro.open .ticket{transform:scale(.2) rotate(-25deg);opacity:0}
+#intro.open .ticket{transform:translateY(-40px) scale(.9);opacity:0;animation:none}
 #intro.gone{display:none}
 .ticket{position:relative;z-index:3;width:min(420px,88vw);background:var(--cream);color:var(--ink);border-radius:14px;padding:26px 26px 22px;text-align:center;
-  box-shadow:0 30px 60px rgba(0,0,0,.6);transition:transform .7s,opacity .5s;animation:float 3s ease-in-out infinite;
+  box-shadow:0 30px 60px rgba(0,0,0,.6);transition:transform .6s cubic-bezier(.4,0,.2,1),opacity .5s ease;animation:float 3s ease-in-out infinite;
   -webkit-mask:radial-gradient(circle at 0 70%,transparent 14px,#000 15px) left/51% 100% no-repeat,radial-gradient(circle at 100% 70%,transparent 14px,#000 15px) right/51% 100% no-repeat;
           mask:radial-gradient(circle at 0 70%,transparent 14px,#000 15px) left/51% 100% no-repeat,radial-gradient(circle at 100% 70%,transparent 14px,#000 15px) right/51% 100% no-repeat}
 .ticket::before{content:"";position:absolute;left:20px;right:20px;top:70%;border-top:2px dashed rgba(58,42,32,.35)}
@@ -54,15 +54,16 @@ button{font:inherit;cursor:pointer;border:0}
 /* ================= СЦЕНА ================= */
 .top-ui{position:fixed;top:12px;right:12px;z-index:40;display:flex;gap:8px}
 .pill{background:rgba(18,19,48,.85);color:var(--cream);border:1px solid rgba(242,193,78,.4);border-radius:999px;padding:8px 14px;font-weight:800;font-size:14px;backdrop-filter:blur(6px)}
-main{padding:56px 0 40px;display:flex;flex-direction:column;align-items:center}
+main{padding:56px 0 40px;display:flex;flex-direction:column;align-items:center;opacity:0;transform:scale(.94);transition:opacity 1.6s ease,transform 2.2s cubic-bezier(.22,1,.36,1)}
+body.started main{opacity:1;transform:none}
 .persp{perspective:1400px;width:min(940px,100vw);overflow-x:clip}
 .tilt{transition:transform .4s ease-out;transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg))}
 .stage-wrap{position:relative;width:100%;height:640px}
 #stage{position:absolute;left:0;top:0;width:900px;height:640px;transform-origin:0 0}
 #stage>*,#open>*{position:absolute}
 .pop{transform-origin:50% 100%;transform:perspective(900px) rotateX(-96deg);opacity:0}
-.live .pop{animation:popup 1s cubic-bezier(.3,1.55,.5,1) forwards;animation-delay:var(--d,0s)}
-@keyframes popup{0%{transform:perspective(900px) rotateX(-96deg);opacity:0}12%{opacity:1}100%{transform:perspective(900px) rotateX(0);opacity:1}}
+.live .pop{animation:popup 1.2s cubic-bezier(.22,1.25,.36,1) forwards;animation-delay:var(--d,0s)}
+@keyframes popup{0%{transform:perspective(900px) rotateX(-96deg);opacity:0}25%{opacity:1}100%{transform:perspective(900px) rotateX(0);opacity:1}}
 
 .fan{left:255px;top:18px;width:390px;height:195px;border-radius:195px 195px 0 0;overflow:hidden;
   background:repeating-conic-gradient(from -90deg at 50% 100%,var(--red) 0 9deg,var(--cream) 9deg 18deg);
@@ -146,7 +147,7 @@ main{padding:56px 0 40px;display:flex;flex-direction:column;align-items:center}
 @keyframes jump{50%{transform:translateY(-22px)}}
 
 /* занавес внутри сцены */
-.sc{top:0;width:50%;height:100%;z-index:5;background:repeating-linear-gradient(90deg,#7a0f1b 0 8px,#c8202f 8px 22px,#a5172a 22px 30px);transition:transform 1.6s cubic-bezier(.7,0,.3,1);box-shadow:inset 0 -30px 40px rgba(0,0,0,.4)}
+.sc{top:0;width:50%;height:100%;z-index:5;background:repeating-linear-gradient(90deg,#7a0f1b 0 8px,#c8202f 8px 22px,#a5172a 22px 30px);transition:transform 2s cubic-bezier(.65,0,.35,1);box-shadow:inset 0 -30px 40px rgba(0,0,0,.4)}
 .sc.l{left:0;transform-origin:0 0}.sc.r{right:0;transform-origin:100% 0}
 .opened .sc{transform:scaleX(.16) skewX(0)}
 .opened .sc.l{border-bottom-right-radius:60% 30%}.opened .sc.r{border-bottom-left-radius:60% 30%}
@@ -183,7 +184,7 @@ main{padding:56px 0 40px;display:flex;flex-direction:column;align-items:center}
 
 /* ================= ПИСЬМО ================= */
 .letter{width:min(720px,94vw);margin-top:26px;background:#f6ead1;color:var(--ink);border-radius:6px;padding:10px;box-shadow:0 30px 60px rgba(0,0,0,.55);
-  transform-origin:50% 0;transform:perspective(1000px) rotateX(-90deg);opacity:0;transition:transform 1.2s cubic-bezier(.3,1.4,.5,1),opacity .4s}
+  transform-origin:50% 0;transform:perspective(1000px) rotateX(-90deg);opacity:0;transition:transform 1.4s cubic-bezier(.22,1,.36,1),opacity .8s ease}
 .letter.on{transform:perspective(1000px) rotateX(0);opacity:1}
 .letter .in{border:2px solid #d4808a;outline:1px solid #d4808a;outline-offset:-7px;padding:30px clamp(18px,5vw,50px) 28px;border-radius:3px;
   background:linear-gradient(90deg,transparent calc(50% - 1px),rgba(0,0,0,.04) 50%,transparent calc(50% + 1px))}
@@ -593,10 +594,10 @@ async function startShow(){
 
 $('#goBtn').addEventListener('click', async () => {
   ac(); S.drumroll(1.1);
-  $('#intro').classList.add('open');
+  $('#intro').classList.add('open'); document.body.classList.add('started');
   setTimeout(cannons, 1100);
   startShow();
-  setTimeout(()=>$('#intro').classList.add('gone'), 2200);
+  setTimeout(()=>$('#intro').classList.add('gone'), 2800);
 });
 
 $('#muteBtn').addEventListener('click', e => { muted=!muted; e.currentTarget.textContent = muted?'🔇 Тихо':'🔊 Звук'; if(master) master.gain.value = muted?0:.6; });
