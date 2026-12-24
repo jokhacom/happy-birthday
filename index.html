@@ -1,11 +1,11 @@
 <!DOCTYPE html>
-<html lang="ru">
+<html lang="uz">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>🎭 С днём рождения!</title>
-<meta property="og:title" content="🎭 Тебе билет на премьеру!">
-<meta property="og:description" content="Единственный показ. Главная роль — ты.">
+<title>🎭 Tug’ilgan kuning bilan!</title>
+<meta property="og:title" content="🎭 Senga premyeraga chipta!">
+<meta property="og:description" content="Yagona namoyish. Bosh rolda — sen.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Nunito:wght@600;800;900&family=Russo+One&display=swap" rel="stylesheet">
@@ -160,7 +160,7 @@ main{padding:56px 0 40px;display:flex;flex-direction:column;align-items:center}
 /* вывеска */
 .marq{left:262px;top:214px;width:376px;height:114px;background:var(--navy);border:5px solid var(--gold);border-radius:18px;z-index:8;text-align:center;box-shadow:0 10px 30px rgba(0,0,0,.5)}
 .marq .s{font:900 11px Nunito;letter-spacing:.45em;color:#ffd877;margin-top:14px}
-.marq .b{font:400 34px/1 "Russo One";color:var(--cream);text-shadow:0 0 12px rgba(255,220,140,.7),0 3px 0 #a3711a;margin-top:5px;letter-spacing:2px}
+.marq .b{font:400 31px/1.05 "Russo One";color:var(--cream);text-shadow:0 0 12px rgba(255,220,140,.7),0 3px 0 #a3711a;margin-top:5px;letter-spacing:2px}
 .bulb{position:absolute;width:9px;height:9px;border-radius:50%;background:#fff3b0;box-shadow:0 0 8px 3px rgba(255,210,100,.8);animation:bulb 1s infinite}
 @keyframes bulb{0%,100%{opacity:1}50%{opacity:.3}}
 .ribbon{left:270px;top:320px;width:360px;height:30px;z-index:8;background:var(--cream);color:var(--red);font:900 13px/30px Nunito;letter-spacing:.12em;text-align:center;clip-path:polygon(0 0,100% 0,96% 50%,100% 100%,0 100%,4% 50%);box-shadow:0 4px 8px rgba(0,0,0,.3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:0 26px}
@@ -224,16 +224,16 @@ main{padding:56px 0 40px;display:flex;flex-direction:column;align-items:center}
 <div id="intro">
   <div class="cur l"></div><div class="cur r"></div><div class="val"></div>
   <div class="ticket">
-    <div class="k">★ ПРЕМЬЕРА СЕЗОНА ★</div>
-    <h1>Единственный показ!</h1>
-    <p>В главной роли: <b id="introName"></b></p>
-    <p style="margin-top:6px">Ряд 1 · Место VIP · Вход без дресс-кода</p>
-    <button class="go" id="goBtn">🎬 Поднять занавес</button>
-    <div class="small">🔊 Лучше со звуком. Телефоны не выключать — снимайте всё!</div>
+    <div class="k">★ MAVSUM PREMYERASI ★</div>
+    <h1>Yagona namoyish!</h1>
+    <p>Bosh rolda: <b id="introName"></b></p>
+    <p style="margin-top:6px">1-qator · VIP joy · Dress-kodsiz kirish</p>
+    <button class="go" id="goBtn">🎬 Pardani ochish</button>
+    <div class="small">🔊 Ovoz bilan yaxshiroq. Telefonlarni o’chirmang — hammasini suratga oling!</div>
   </div>
 </div>
 
-<div class="top-ui"><button class="pill" id="muteBtn">🔊 Звук</button></div>
+<div class="top-ui"><button class="pill" id="muteBtn">🔊 Ovoz</button></div>
 
 <main>
   <div class="persp"><div class="tilt" id="tilt">
@@ -263,7 +263,7 @@ main{padding:56px 0 40px;display:flex;flex-direction:column;align-items:center}
           </div>
 
           <div class="chr peng pop" style="--d:1.8s"><span class="bob">🐧</span><span class="hat">🎩</span><span class="wand">🪄</span></div>
-          <div class="chr ham pop" style="--d:2s"><span class="sign">БРАВО!</span>🐹</div>
+          <div class="chr ham pop" style="--d:2s"><span class="sign">BRAVO!</span>🐹</div>
           <div class="jug pop" style="--d:2.1s"><span>🧁</span><span>🍩</span><span>🧁</span></div>
           <div class="chr hog pop" style="--d:1.9s"><span class="uni">🦔</span></div>
 
@@ -273,8 +273,8 @@ main{padding:56px 0 40px;display:flex;flex-direction:column;align-items:center}
 
         <div class="floor pop" style="--d:.3s" id="floor"></div>
         <div class="marq pop" style="--d:1.1s" id="marq">
-          <div class="s">ВСЕ БИЛЕТЫ ПРОДАНЫ</div>
-          <div class="b">С ДНЁМ<br>РОЖДЕНИЯ</div>
+          <div class="s">BARCHA CHIPTALAR SOTILDI</div>
+          <div class="b">TUG’ILGAN<br>KUNING BILAN</div>
         </div>
         <div class="ribbon pop" style="--d:1.4s" id="ribbon"></div>
         <div class="lamp l"></div><div class="lamp r"></div>
@@ -283,12 +283,12 @@ main{padding:56px 0 40px;display:flex;flex-direction:column;align-items:center}
     </div>
   </div></div>
 
-  <div class="hint" id="hint"><button class="btn gold" id="blowBtn">🌬️ Задуть свечи</button><button class="btn" id="micBtn">🎤 Подуть в микрофон</button><span style="width:100%">или тапни прямо по торту 🎂</span></div>
+  <div class="hint" id="hint"><button class="btn gold" id="blowBtn">🌬️ Shamlarni o’chirish</button><button class="btn" id="micBtn">🎤 Mikrofonga puflash</button><span style="width:100%">yoki tortning o’ziga bos 🎂</span></div>
 
   <section class="letter" id="letter">
     <div class="in">
-      <h2>✦ ПИСЬМО ЗА КУЛИСЫ ✦</h2>
-      <div class="sub">Лично в руки главной звезде вечера. Посторонним не читать (но им всё равно интересно)</div>
+      <h2>✦ SAHNA ORTIDAN MAKTUB ✦</h2>
+      <div class="sub">Kechaning bosh yulduziga shaxsan qo’lga. Begonalar o’qimasin (lekin baribir qiziq-da)</div>
       <div id="msg"></div>
       <div class="sign" id="sign"></div>
     </div>
@@ -297,12 +297,12 @@ main{padding:56px 0 40px;display:flex;flex-direction:column;align-items:center}
   <div class="reviews"><div class="track" id="track"></div></div>
 
   <div class="controls">
-    <button class="btn gold" id="clapBtn">👏 Аплодисменты</button>
-    <button class="btn" id="songBtn">🎵 Спеть песню</button>
-    <button class="btn" id="encoreBtn">🔁 На бис!</button>
-    <button class="btn no" id="noBtn">🚫 Не нажимать</button>
+    <button class="btn gold" id="clapBtn">👏 Qarsaklar</button>
+    <button class="btn" id="songBtn">🎵 Qo’shiq aytish</button>
+    <button class="btn" id="encoreBtn">🔁 Yana bir bor!</button>
+    <button class="btn no" id="noBtn">🚫 Bosmang</button>
   </div>
-  <div class="stub">🎟 Билет действителен всю жизнь. Возврату и обмену не подлежит.</div>
+  <div class="stub">🎟 Chipta umrbod amal qiladi. Qaytarilmaydi va almashtirilmaydi.</div>
 </main>
 
 <canvas id="fx"></canvas>
@@ -313,19 +313,19 @@ main{padding:56px 0 40px;display:flex;flex-direction:column;align-items:center}
    ✍️  CONFIG — МЕНЯЙ ТОЛЬКО ЭТО
 ===================================================================== */
 const CONFIG = {
-  name: "Розия",        // ← имя именинницы
+  name: "Sevinch",        // ← имя именинницы
   age: 21,              // ← сколько исполняется (число пишется на торте, свечей максимум 10)
-  from: "Твой друг Жавохирмирзо", // ← подпись внизу письма
+  from: "Do’sting Javohirmirzo", // ← подпись внизу письма
   message:
-`Дорогая Розия! 🎉
+`Aziz Sevinch! 🎉
 
-Поздравляю с 21-м днём рождения! Официально: теперь тебе можно вообще всё, даже в Америке 🇺🇸😄
+21 yoshing bilan tabriklayman! Rasman: endi senga hamma narsa mumkin, hatto Amerikada ham 🇺🇸😄
 
-Желаю, чтобы этот год был как этот сайт: громкий, яркий, с конфетти и без единого скучного дня. Пусть учёба/работа идёт легко, деньги приходят сами, а проблемы обходят стороной, как эта кнопка «Не нажимать» убегает от курсора.
+Bu yiling xuddi shu sayt kabi bo’lsin: shovqinli, yorqin, konfetti bilan va birorta ham zerikarli kunsiz. O’qish va ishlar oson borsin, pullar o’zi kelsin, muammolar esa seni chetlab o’tsin, xuddi «Bosmang» tugmasi kursordan qochgani kabi.
 
-Оставайся такой же классной, весёлой и немного сумасшедшей. Спасибо, что ты есть, и что с тобой всегда можно и поржать, и поговорить по душам 🤝
+Doim shunday ajoyib, quvnoq va biroz telba bo’lib qol. Bor bo’lganing uchun rahmat, sen bilan har doim ham maza qilib kulish, ham dildan gaplashish mumkin 🤝
 
-Ну и главное: задуй свечи, загадай желание и ешь торт, сегодня калории не считаются 🎂`
+Va eng asosiysi: shamlarni o’chir, tilak tila va tortni ye, bugun kaloriyalar hisoblanmaydi 🎂`
 };
 /* ===================================================================== */
 
@@ -336,19 +336,19 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
 /* ---------- заполнение ---------- */
 $('#introName').textContent = CONFIG.name;
 $('#ageLbl').textContent = CONFIG.age || '';
-$('#ribbon').textContent = `★ ${CONFIG.name} — звезда сезона ★`;
+$('#ribbon').textContent = `★ ${CONFIG.name} — mavsum yulduzi ★`;
 $('#sign').textContent = '— ' + CONFIG.from;
-document.title = `🎭 ${CONFIG.name}, с днём рождения!`;
+document.title = `🎭 ${CONFIG.name}, tug’ilgan kuning bilan!`;
 
 const REVIEWS = [
-  ['Хорошеет как вино, только быстрее и без похмелья','Сомелье'],
-  ['Свечей на торте больше, чем в Эрмитаже','Пожарный инспектор'],
-  ['11 из 10. Пересматривал бы каждый год','Кинокритик'],
-  ['Наконец-то законный повод съесть торт','Все гости'],
-  ['Ни одной морщинки. Даже немного обидно','Зеркало'],
-  ['Не стареет, а выходит лимитированным изданием','Коллекционер'],
-  ['Поставил бы больше звёзд, но кончились','Астроном'],
-  ['21 год, а уровень крутости как у легенды','Календарь'],
+  ['Vino kabi chiroyli bo’lib boryapti, faqat tezroq','Somelye'],
+  ['Tortdagi shamlar Ermitajdagidan ham ko’p','Yong’in inspektori'],
+  ['10 dan 11. Har yili qayta ko’rardim','Kinotanqidchi'],
+  ['Nihoyat tort yeyish uchun qonuniy bahona','Barcha mehmonlar'],
+  ['Birorta ham ajin yo’q. Hatto alam qiladi','Ko’zgu'],
+  ['Qarimaydi, cheklangan nashrda chiqadi','Kolleksioner'],
+  ['Ko’proq yulduz qo’yardim, tugab qoldi','Astronom'],
+  ['21 yosh, lekin zo’rlik darajasi afsonaviy','Kalendar'],
 ];
 const tr = REVIEWS.map(([q,a]) => `<span><q>${q}</q><em>— ${a}</em></span>`).join('');
 $('#track').innerHTML = tr + tr;
@@ -457,10 +457,10 @@ async function song(){
   if (singing) return; singing = true;
   const G4=392,A4=440,B4=494,C5=523,D5=587,E5=659,F5=698,G5=784, b=.42;
   const lines = [
-    ['С днём рождения тебя 🎶',[[G4,.75],[G4,.25],[A4,1],[G4,1],[C5,1],[B4,2]]],
-    ['С днём рождения тебя 🎶',[[G4,.75],[G4,.25],[A4,1],[G4,1],[D5,1],[C5,2]]],
-    [`С днём рождения, ${CONFIG.name}! 🎉`,[[G4,.75],[G4,.25],[G5,1],[E5,1],[C5,1],[B4,1],[A4,2]]],
-    ['С днём рождения тебя! 🥳',[[F5,.75],[F5,.25],[E5,1],[C5,1],[D5,1],[C5,3]]],
+    ['Tug’ilgan kuning bilan 🎶',[[G4,.75],[G4,.25],[A4,1],[G4,1],[C5,1],[B4,2]]],
+    ['Tug’ilgan kuning bilan 🎶',[[G4,.75],[G4,.25],[A4,1],[G4,1],[D5,1],[C5,2]]],
+    [`Tug’ilgan kuning bilan, ${CONFIG.name}! 🎉`,[[G4,.75],[G4,.25],[G5,1],[E5,1],[C5,1],[B4,1],[A4,2]]],
+    ['Tug’ilgan kuning bilan! 🥳',[[F5,.75],[F5,.25],[E5,1],[C5,1],[D5,1],[C5,3]]],
   ];
   const sub = $('#sub');
   let t0 = muted ? 0 : ac().currentTime + .1;
@@ -523,8 +523,8 @@ function blow(c){
 async function celebrate(){
   S.fanfare(); cannons();
   $('#stage').classList.add('cheer'); setTimeout(()=>$('#stage').classList.remove('cheer'),2200);
-  toast('✨ Желание принято в обработку. Срок исполнения — в течение года!', 4500);
-  $('#hint').innerHTML = '<span>🎉 Все свечи задуты! Возраст официально засчитан.</span>';
+  toast('✨ Tilaging qabul qilindi. Bajarilish muddati — bir yil ichida!', 4500);
+  $('#hint').innerHTML = '<span>🎉 Barcha shamlar o’chirildi! Yosh rasman hisoblandi.</span>';
   for(let i=0;i<7;i++){ setTimeout(()=>rocket(), 300+i*420); }
   setTimeout(()=>S.applause(3), 900);
 }
@@ -546,19 +546,19 @@ async function blowAll(){ ac(); for (const c of [...lit()]){ blow(c); await slee
 let micOn=false;
 async function startMic(){
   if (micOn) return;
-  if (!window.isSecureContext || !navigator.mediaDevices?.getUserMedia){ toast('🎤 Микрофон работает только на сайте (https), не из файла. Пока жми «Задуть свечи» 🌬️', 4500); return; }
+  if (!window.isSecureContext || !navigator.mediaDevices?.getUserMedia){ toast('🎤 Mikrofon faqat saytda (https) ishlaydi. Hozircha «Shamlarni o’chirish»ni bos 🌬️', 4500); return; }
   try{
     const st = await navigator.mediaDevices.getUserMedia({audio:true});
     micOn = true; const a = ac(); const an = a.createAnalyser(); an.fftSize = 512;
     a.createMediaStreamSource(st).connect(an);
     const buf = new Uint8Array(an.fftSize); let last = 0;
-    toast('🌬️ Дуй изо всех сил! (соседи поймут)');
+    toast('🌬️ Bor kuching bilan pufla! (qo’shnilar tushunadi)');
     (function tick(){
       an.getByteTimeDomainData(buf); let s=0; for(const v of buf){const d=(v-128)/128; s+=d*d;}
       if (Math.sqrt(s/buf.length) > .09 && performance.now()-last > 110){ last=performance.now(); const l=lit(); if(l.length) blow(pick([...l])); }
       if (lit().length) requestAnimationFrame(tick); else { st.getTracks().forEach(t=>t.stop()); micOn=false; }
     })();
-  }catch(e){ toast('🙈 Микрофон не разрешён. Разреши доступ в браузере или жми «Задуть свечи»', 4500); }
+  }catch(e){ toast('🙈 Mikrofonga ruxsat berilmadi. Brauzerda ruxsat ber yoki «Shamlarni o’chirish»ni bos', 4500); }
 }
 
 /* =====================================================================
@@ -616,11 +616,11 @@ $('#goBtn').addEventListener('click', async () => {
   setTimeout(()=>$('#intro').classList.add('gone'), 2800);
 });
 
-$('#muteBtn').addEventListener('click', e => { muted=!muted; e.currentTarget.textContent = muted?'🔇 Тихо':'🔊 Звук'; if(master) master.gain.value = muted?0:.6; });
-$('#clapBtn').addEventListener('click', () => { S.applause(); burst(W/2,H*.5,140,14); toast(pick(['👏 Зал аплодирует стоя!','👏 Даже лягушка отложила попкорн','👏 Овации! Кто-то плачет в третьем ряду']),2600); });
+$('#muteBtn').addEventListener('click', e => { muted=!muted; e.currentTarget.textContent = muted?'🔇 Jim':'🔊 Ovoz'; if(master) master.gain.value = muted?0:.6; });
+$('#clapBtn').addEventListener('click', () => { S.applause(); burst(W/2,H*.5,140,14); toast(pick(['👏 Zal o’rnidan turib qarsak chalyapti!','👏 Hatto qurbaqa ham popkornini qo’yib qo’ydi','👏 Olqishlar! Uchinchi qatorda kimdir yig’layapti']),2600); });
 $('#songBtn').addEventListener('click', () => { window.scrollTo({top:0,behavior:'smooth'}); song(); });
 $('#encoreBtn').addEventListener('click', async () => {
-  window.scrollTo({top:0,behavior:'smooth'}); S.drumroll(1.2); toast('🔁 На бис! Свечи зажжены заново — возраст не меняется, не переживай');
+  window.scrollTo({top:0,behavior:'smooth'}); S.drumroll(1.2); toast('🔁 Yana bir bor! Shamlar qayta yoqildi — yosh o’zgarmaydi, xavotir olma');
   buildCandles(); $('#hint').innerHTML = HINT;
   $('#letter').classList.remove('on'); await sleep(900); startShow();
 });
@@ -634,9 +634,9 @@ no.addEventListener('pointerenter', e => {
 });
 no.addEventListener('click', () => {
   noN++; S.boing();
-  if (noN===1) toast('😐 Там же написано: НЕ нажимать');
-  else if (noN===2) toast('🤨 Это была проверка. Ты её не прошла');
-  else { toast('💥 Ну всё. Тортопад активирован. Сама виновата!', 4000); emojiRain(['🎂','🍰','🧁','🎈','🎁'],70); no.textContent='🚫 Не нажимать (уже поздно)'; no.style.transform=''; }
+  if (noN===1) toast('😐 Axir yozilgan-ku: BOSMANG');
+  else if (noN===2) toast('🤨 Bu sinov edi. Sen undan o’tmading');
+  else { toast('💥 Bo’ldi. Tort yomg’iri yoqildi. O’zing aybdorsan!', 4000); emojiRain(['🎂','🍰','🧁','🎈','🎁'],70); no.textContent='🚫 Bosmang (endi kech)'; no.style.transform=''; }
 });
 </script>
 </body>
