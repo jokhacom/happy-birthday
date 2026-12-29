@@ -130,8 +130,8 @@ main{padding:56px 0 40px;display:flex;flex-direction:column;align-items:center}
 /* персонажи */
 .chr{font-size:66px;line-height:1;filter:drop-shadow(0 6px 4px rgba(0,0,0,.35))}
 .peng{left:84px;top:196px}
-.peng .bob{display:inline-block;animation:conduct .9s ease-in-out infinite}
-.peng .hat{position:absolute;left:14px;top:-28px;font-size:40px}
+.peng .bob{display:inline-block;position:relative;animation:conduct .9s ease-in-out infinite}
+.peng .hat{position:absolute;left:17px;top:-27px;font-size:30px;line-height:1;transform:rotate(-6deg)}
 .peng .wand{position:absolute;left:62px;top:16px;font-size:34px;transform-origin:10% 90%;animation:baton .45s ease-in-out infinite alternate}
 @keyframes conduct{50%{transform:translateY(-6px) rotate(-3deg)}}
 @keyframes baton{from{transform:rotate(-30deg)}to{transform:rotate(25deg)}}
@@ -262,7 +262,7 @@ main{padding:56px 0 40px;display:flex;flex-direction:column;align-items:center}
             <div id="candles" style="position:absolute;left:75px;top:0;width:110px;height:60px"></div>
           </div>
 
-          <div class="chr peng pop" style="--d:1.8s"><span class="bob">🐧</span><span class="hat">🎩</span><span class="wand">🪄</span></div>
+          <div class="chr peng pop" style="--d:1.8s"><span class="bob">🐧<span class="hat">🎩</span></span><span class="wand">🪄</span></div>
           <div class="chr ham pop" style="--d:2s"><span class="sign">BRAVO!</span>🐹</div>
           <div class="jug pop" style="--d:2.1s"><span>🧁</span><span>🍩</span><span>🧁</span></div>
           <div class="chr hog pop" style="--d:1.9s"><span class="uni">🦔</span></div>
