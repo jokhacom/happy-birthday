@@ -398,11 +398,6 @@ addEventListener('pointermove', e => {
   tilt.style.setProperty('--rx', ((e.clientY/innerHeight-.5)*-7)+'deg');
   tilt.style.setProperty('--ry', ((e.clientX/innerWidth-.5)*10)+'deg');
 });
-addEventListener('deviceorientation', e => {
-  if (e.gamma == null) return;
-  tilt.style.setProperty('--ry', Math.max(-10,Math.min(10,e.gamma/3))+'deg');
-  tilt.style.setProperty('--rx', Math.max(-7,Math.min(7,(e.beta-45)/-5))+'deg');
-});
 
 /* ---------- toast ---------- */
 let tT;
